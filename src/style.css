@@ -687,3 +687,124 @@ footer {
         width: 100%
     }
 }
+
+@media(max-width:760px) {
+    .project-detail {
+        padding-top: 30px
+    }
+
+    .back-link {
+        min-height: 44px;
+        margin-bottom: 30px;
+        display: inline-flex;
+        align-items: center
+    }
+
+    .detail-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 26px
+    }
+
+    .detail-heading h1 {
+        font-size: clamp(38px, 10.5vw, 64px);
+        line-height: .96;
+        overflow-wrap: anywhere
+    }
+
+    .detail-heading>small {
+        max-width: 100%;
+        text-align: left;
+        overflow-wrap: anywhere
+    }
+
+    .detail-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px
+    }
+
+    .detail-cover {
+        aspect-ratio: 4 / 3
+    }
+
+    .detail-cover.image-button {
+        padding: 8px
+    }
+
+    .detail-overview h2 {
+        font-size: clamp(38px, 9vw, 56px)
+    }
+
+    .detail-overview p {
+        font-size: 16px
+    }
+
+    .detail-gallery {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        margin-top: 36px
+    }
+
+    .detail-gallery figure {
+        min-width: 0;
+        margin: 0
+    }
+
+    .gallery-image.image-button {
+        aspect-ratio: 4 / 3;
+        padding: 8px
+    }
+
+    .gallery-image img {
+        object-fit: contain
+    }
+
+    .detail-gallery figcaption small {
+        display: block;
+        line-height: 1.5;
+        overflow-wrap: anywhere
+    }
+
+    .detail-actions .cta {
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center
+    }
+
+    .image-viewer {
+        padding: 16px
+    }
+
+    .image-viewer img {
+        max-width: calc(100vw - 32px);
+        max-height: calc(100dvh - 32px)
+    }
+
+    .viewer-close {
+        top: max(10px, env(safe-area-inset-top));
+        right: max(10px, env(safe-area-inset-right))
+    }
+}
+
+@media(max-width:420px) {
+    header {
+        gap: 10px
+    }
+
+    .logo {
+        font-size: 30px;
+        letter-spacing: -2px
+    }
+
+    nav {
+        gap: 8px;
+        font-size: 11px
+    }
+
+    nav button {
+        min-width: 40px;
+        min-height: 40px;
+        padding: 6px
+    }
+}
