@@ -35,7 +35,12 @@ const projects = [
 		role: 'Design · Front-End Development · React Architecture',
 		process: 'Designed and developed a focused creative-services website that presents recording, mixing, mastering, live-session, live-show, and podcast offerings clearly. The interface combines direct calls to action, portfolio and pricing pathways, service information, and a streamlined contact experience.',
 		delivery: 'Responsive React application · Service sections · Portfolio · Gear · Pricing · Contact form',
-		gallery: [{ src: '/images/thirty-legions-homepage.jpg', alt: 'Thirty Legions Studios homepage screenshot', caption: 'Homepage design and primary navigation' }],
+		gallery: [
+			{ src: '/images/thirty-legions-homepage.jpg', alt: 'Thirty Legions Studios homepage screenshot', caption: 'Homepage design and primary navigation' },
+			{ src: '/images/thirty-legions-about.png', alt: 'Full-page screenshot of the Thirty Legions Studios About page', caption: 'About page — full-page view', fullPage: true },
+			{ src: '/images/thirty-legions-pricing.png', alt: 'Full-page screenshot of the Thirty Legions Studios Pricing page', caption: 'Pricing page — full-page view', fullPage: true },
+			{ src: '/images/thirty-legions-portfolio.png', alt: 'Full-page screenshot of the Thirty Legions Studios Portfolio page', caption: 'Portfolio page — full-page view', fullPage: true },
+		],
 	},
 	{
 		name: 'IIL Printing',
@@ -412,8 +417,8 @@ function ProjectPage({ project, light, setLight }) {
 						</div>
 					</div>
 					{project.gallery && <div className="detail-gallery">{project.gallery.map((item, index) => (
-						<figure key={item.src}>
-							<button className="gallery-image image-button" type="button" onClick={() => setViewer(item)} aria-label={`View full-size ${item.alt}`}>
+						<figure className={item.fullPage ? 'full-page-figure' : undefined} key={item.src}>
+							<button className={`gallery-image image-button${item.fullPage ? ' full-page-image' : ''}`} type="button" onClick={() => setViewer(item)} aria-label={`View full-size ${item.alt}`}>
 								<img src={item.src} alt={item.alt} /><span className="view-label">VIEW FULL SIZE ↗</span>
 							</button>
 							<figcaption><small>0{index + 1} / {item.caption}</small></figcaption>
